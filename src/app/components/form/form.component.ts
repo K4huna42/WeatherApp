@@ -3,12 +3,11 @@ import { ApiUtilsService } from '../../services/api.utils.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
-  selector: 'app-form',
-  standalone: true,
-  providers:[HttpClient],
-  imports: [],
-  templateUrl: './form.component.html',
-  styleUrl: './form.component.scss'
+    selector: 'app-form',
+    providers: [HttpClient],
+    imports: [],
+    templateUrl: './form.component.html',
+    styleUrl: './form.component.scss'
 })
 export class FormComponent implements OnInit {
 
