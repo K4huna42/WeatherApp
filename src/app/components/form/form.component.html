@@ -1,1 +1,32 @@
-<p>form works!</p>
+<div class="card flex justify-center">
+    <p-autocomplete [(ngModel)]="value" [suggestions]="items" (completeMethod)="sendCity($event)"/>
+</div>
+
+<div class="card flex justify-center">
+    <p-button label="Узнать погоду" (click)="weatherResponse()"/>
+</div>
+<div *ngIf="weather.description">
+  <p><strong>Погода:</strong> {{ weather.description }}</p>
+  <p><strong>Температура:</strong> {{ weather.temperature }}°C</p>
+  <p><strong>Скорость ветра:</strong> {{ weather.windSpeed }} м/с</p>
+  <p><strong>Влажность:</strong> {{ weather.humidity }}%</p>
+</div>
+
+<div *ngIf="message" style="color: red;">
+  {{ message }}
+</div>
+
+<div class="card flex justify-center">
+    <p-button label="Сохранить город" (click)="saveCity(value)"/>
+</div>
+
+<select [(ngModel)]="value">
+  <option *ngFor="let city of savedCities" [value]="city">{{ city }}</option>
+</select>
+
+
+<div *ngIf="saveMessage" style="color: red;">
+  {{ saveMessage }}
+</div>
+
+<p-confirmDialog></p-confirmDialog>
